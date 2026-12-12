@@ -1,0 +1,51 @@
+<section class="movie-grid" aria-label="Movies">
+    <c:choose>
+        <c:when test="${empty movies}">
+            <div class="empty-state">
+                <div class="empty-icon" aria-hidden="true">▱</div>
+                <h3>No movies found</h3>
+                <p>Try a different search or add the first movie to your collection.</p>
+                <a class="btn btn-accent" href="${pageContext.request.contextPath}/movies?action=new">Add a movie</a>
+            </div>
+        </c:when>
+        <c:otherwise>
+            <c:forEach var="movie" items="${movies}">
+                <article class="movie-card">
+                    <div class="poster-placeholder" aria-hidden="true">
+                        <span class="poster-glyph">▶</span>
+                        <span class="poster-id">#<c:out value="${movie.id}"/></span>
+                    </div>
+                    <div class="movie-card-body">
+                        <div class="movie-title-line">
+                            <h3><c:out value="${movie.name}"/></h3>
+                            <span class="movie-id">ID <c:out value="${movie.id}"/></span>
+                        </div>
+                        <div class="movie-meta">
+                            <span><c:out value="${movie.genre}"/></span>
+                            <span><c:out value="${movie.releaseYear}"/></span>
+                            <span class="movie-rating">★ <c:out value="${movie.rating}"/></span>
+                        </div>
+                        <p class="movie-director">Directed by <c:out value="${movie.director}"/></p>
+                        <p class="movie-description">
+                            <c:choose>
+                                <c:when test="${not empty movie.description}">
+                                    <c:out value="${movie.description}"/>
+                                </c:when>
+                                <c:otherwise><span class="muted-copy">No description added.</span></c:otherwise>
+                            </c:choose>
+                        </p>
+                        <div class="movie-actions">
+                            <a class="btn btn-card-edit"
+                               href="${pageContext.request.contextPath}/movies?action=edit&amp;id=${movie.id}">Edit</a>
+                            <form action="${pageContext.request.contextPath}/movies" method="post" class="delete-form">
+                                <input type="hidden" name="action" value="delete">
+                                <input type="hidden" name="id" value="<c:out value='${movie.id}'/>">
+                                <button class="btn btn-card-delete" type="submit">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+            </c:forEach>
+        </c:otherwise>
+    </c:choose>
+</section>
